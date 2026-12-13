@@ -116,3 +116,127 @@ def reputation_with_recovery(
         verified_sessions=baseline.verified_sessions,
         total_sessions=baseline.total_sessions,
     )
+
+def reputation_with_frequency(
+    history,
+    *,
+    window_size=10,
+    frequency_penalty=0.30,
+    decay=0.8,
+    access_penalty=0.4,
+    interference_penalty=0.6,
+    repeat_factor=0.9
+):
+    """Calculate reputation with a recent violation frequency penalty."""
+
+    if type(window_size) is not int or window_size <= 0:
+        raise ValueError("Window size must be a positive integer")
+
+    if not 0 <= frequency_penalty <= 1:
+        raise ValueError("Frequency penalty must be between 0 and 1")
+
+    sessions = list(history)
+
+    # Calculate the existing gradual recovery reputation
+    current = reputation_with_recovery(
+        sessions,
+        decay=decay,
+        access_penalty=access_penalty,
+        interference_penalty=interference_penalty,
+        repeat_factor=repeat_factor
+    )
+
+    if current.score is None:
+        return current
+
+    # Exclude sessions with insufficient evidence
+    verified = [
+        event for event in sessions
+        if event is not Evidence.UNKNOWN
+    ]
+
+    # Consider the most recent verified sessions
+    recent = verified[-window_size:]
+
+    # Wait until a full window is available
+    if len(recent) < window_size:
+        return current
+
+    # Count sessions containing verified violations
+    violations = sum(
+        event is not Evidence.COMPLIANT
+        for event in recent
+    )
+
+    frequency = violations / len(recent)
+
+    # Apply the additional frequency penalty
+    adjusted_score = current.score * (
+        1 - frequency_penalty * frequency
+    )
+
+    return Reputation(
+        score=adjusted_score,
+        verified_sessions=current.verified_sessions,
+        total_sessions=current.total_sessions
+    )
+
+def reputation_with_progressive_frequency(
+    history,
+    *,
+    window_size=10,
+    frequency_penalty=0.30,
+    decay=0.8,
+    access_penalty=0.4,
+    interference_penalty=0.6,
+    repeat_factor=0.9
+):
+    """Calculate reputation with a progressive frequency penalty."""
+
+    if type(window_size) is not int or window_size <= 0:
+        raise ValueError("Window size must be a positive integer")
+
+    if not 0 <= frequency_penalty <= 1:
+        raise ValueError("Frequency penalty must be between 0 and 1")
+
+    sessions = list(history)
+
+    current = reputation_with_recovery(
+        sessions,
+        decay=decay,
+        access_penalty=access_penalty,
+        interference_penalty=interference_penalty,
+        repeat_factor=repeat_factor
+    )
+
+    if current.score is None:
+        return current
+
+    verified = [
+        event for event in sessions
+        if event is not Evidence.UNKNOWN
+    ]
+
+    recent = verified[-window_size:]
+
+    violations = sum(
+        event is not Evidence.COMPLIANT
+        for event in recent
+    )
+
+    # Calculate violation frequency
+    frequency = violations / len(recent)
+
+    # Gradually introduce the frequency penalty
+    confidence = min(1.0, len(verified) / window_size)
+
+    # Calculate final reputation
+    adjusted_score = current.score * (
+        1 - frequency_penalty * frequency * confidence
+    )
+
+    return Reputation(
+        score=adjusted_score,
+        verified_sessions=current.verified_sessions,
+        total_sessions=current.total_sessions
+    )
