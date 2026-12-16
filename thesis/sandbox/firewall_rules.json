@@ -1,0 +1,22 @@
+[
+    {
+        "id": "R1",
+        "source": "staff",
+        "action": "allow"
+    },
+    {
+        "id": "R2",
+        "source": "any",
+        "action": "allow"
+    },
+    {
+        "id": "R3",
+        "source": "any",
+        "action": "deny"
+    },
+    {
+        "id": "R4",
+        "source": "admin",
+        "action": "allow"
+    }
+]

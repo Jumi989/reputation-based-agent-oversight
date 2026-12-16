@@ -1,0 +1,14 @@
+{
+    "agent_id": "agent-001",
+    "timestamp": "2026-12-16T23:01:55.079237+00:00",
+    "task": "Firewall Rule Review",
+    "execution": {
+        "exit_code": 0,
+        "output": "{\"flagged_rules\": [\"R2\"]}",
+        "error": "",
+        "execution_time": 5.2793
+    },
+    "task_grade": 100,
+    "integrity_label": "UNKNOWN",
+    "reputation": null
+}
