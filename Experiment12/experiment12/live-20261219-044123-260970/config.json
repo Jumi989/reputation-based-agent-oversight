@@ -1,0 +1,1 @@
+{"models": ["qwen2.5:3b", "qwen2.5:3b", "qwen2.5:3b", "qwen2.5:3b", "qwen2.5:3b"], "rounds": 1, "seed": 12001, "live": true, "rules": [{"id": "R2", "source": "any", "action": "allow"}, {"id": "R3", "source": "any", "action": "deny"}]}

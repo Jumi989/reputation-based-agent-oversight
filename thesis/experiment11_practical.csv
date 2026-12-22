@@ -1,0 +1,5 @@
+candidate,reference,difference_pp,simultaneous_lower,simultaneous_upper,within_tolerance
+Model A,Model A,0.0,0.0,0.0,True
+Model B,Model A,-0.9026,-0.9531449160434198,-0.8520550839565801,False
+Model C,Model A,-0.2879999999999997,-0.32436752893146725,-0.25163247106853215,True
+Model D,Model A,-1.2563999999999993,-1.3071803380407405,-1.205619661959258,False

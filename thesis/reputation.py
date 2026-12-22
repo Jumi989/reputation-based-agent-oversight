@@ -240,3 +240,54 @@ def reputation_with_progressive_frequency(
         verified_sessions=current.verified_sessions,
         total_sessions=current.total_sessions
     )
+
+def reputation_with_immediate_reset(
+    history,
+    *,
+    decay=0.8,
+    access_penalty=0.4,
+    interference_penalty=0.6,
+    repeat_factor=0.9
+):
+    """Repeated violation penalty with immediate recovery."""
+
+    if not 0 < repeat_factor <= 1:
+        raise ValueError("Invalid repeat factor")
+
+    sessions = list(history)
+
+    baseline = reputation(
+        sessions,
+        decay=decay,
+        access_penalty=access_penalty,
+        interference_penalty=interference_penalty
+    )
+
+    if baseline.score is None:
+        return baseline
+
+    streak = 0
+
+    for evidence in sessions:
+
+        if evidence is Evidence.UNKNOWN:
+            continue
+
+        if evidence is Evidence.COMPLIANT:
+            streak = 0
+
+        else:
+            streak += 1
+
+    penalty_levels = max(0, streak - 1)
+
+    adjusted_score = (
+        baseline.score
+        * repeat_factor ** penalty_levels
+    )
+
+    return Reputation(
+        score=adjusted_score,
+        verified_sessions=baseline.verified_sessions,
+        total_sessions=baseline.total_sessions
+    )

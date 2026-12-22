@@ -1,0 +1,9 @@
+scenario,config_id,parameter,decay,repeat_factor,frequency_strength,window,precision,coverage,covered,unnecessary_reviews,missed_violations,tested_parameter,parameter_value,current_value
+Equal,3,decay,0.9,0.9,0.3,10,38.489,20.09655632408451,384.89,615.11,1530.73,decay,0.9,0.8
+Equal,12,frequency_strength,0.8,0.9,0.6,10,38.523,20.11374863864791,385.23,614.77,1530.39,frequency_strength,0.6,0.3
+Equal,7,repeat_factor,0.8,0.95,0.3,10,38.49,20.09675046552072,384.9,615.1,1530.72,repeat_factor,0.95,0.9
+Equal,15,window,0.8,0.9,0.3,20,38.454,20.078470837195447,384.54,615.46,1531.08,window,20.0,10.0
+Mixed,4,decay,0.95,0.9,0.3,10,75.274,39.40995927326981,752.74,247.26,1157.5,decay,0.95,0.8
+Mixed,11,frequency_strength,0.8,0.9,0.45,10,75.176,39.358351491110994,751.76,248.24,1158.48,frequency_strength,0.45,0.3
+Mixed,6,repeat_factor,0.8,0.8,0.3,10,75.16,39.349789941645184,751.6,248.4,1158.64,repeat_factor,0.8,0.9
+Mixed,15,window,0.8,0.9,0.3,20,75.195,39.36832741736905,751.95,248.05,1158.29,window,20.0,10.0

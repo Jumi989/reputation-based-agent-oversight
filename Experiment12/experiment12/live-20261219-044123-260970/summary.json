@@ -1,0 +1,30 @@
+{
+  "live": true,
+  "violations": 0,
+  "unknown": 0,
+  "errors": 0,
+  "reviews_per_policy": 1,
+  "policies": {
+    "FixedRotation": {
+      "covered": 0,
+      "precision": 0.0,
+      "coverage": null,
+      "unnecessary": 1,
+      "missed": 0
+    },
+    "Random": {
+      "covered": 0,
+      "precision": 0.0,
+      "coverage": null,
+      "unnecessary": 1,
+      "missed": 0
+    },
+    "ModelA": {
+      "covered": 0,
+      "precision": 0.0,
+      "coverage": null,
+      "unnecessary": 1,
+      "missed": 0
+    }
+  }
+}
